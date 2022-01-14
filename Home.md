@@ -1,37 +1,66 @@
-## 一、背景介绍
+<br/>
+<div align="center">
+    <a href="https://plugins.jetbrains.com/plugin/18262-vo2dto" style="text-decoration:none"><img src="https://github.com/fuzhengwei/vo2dto/blob/master/docs/_media/logo-02.png" width="128px"></a>
+</div>
+<br/>
+<div align="center">
+	<a href="https://plugins.jetbrains.com/plugin/18262-vo2dto"><img src="https://github.com/fuzhengwei/vo2dto/blob/master/docs/_media/npm-version.svg"></a>
+	<a href="#"><img src="https://github.com/fuzhengwei/vo2dto/blob/master/docs/_media/npm-author.svg"></a>
+	<a href="#"><img src="https://github.com/fuzhengwei/vo2dto/blob/master/docs/_media/npm-bilibili.svg"></a>
+	<a href="#"><img src="https://github.com/fuzhengwei/vo2dto/blob/master/docs/_media/npm-idea.svg"></a>
+</div>
 
-日常编码的过程中有太多的 vo2dto 对象转换操作，尤其是在 DDD 架构下多了不少的防腐层，而这层之间的对象 po、vo、do、dto，总是需要被转换，而使用 BeanUtils 多了，以后增改字段名都不知道影响到哪。
+<h4 align="center">一款用于帮助使用 IDEA 编写代码的研发人员，快速生成两个对象转换过程中所需要大量的 `x.set(y.get)` 代码块的插件工具.</h4>
 
-当然也有不错的工具 MapStruct 既可以保证性能又有不错的效率，但它需要给每一个转换对象维护对应的转换类，对于接口层的转换还是非常适合的，但那些很小的方法块内，也是如此折腾就显得有些麻烦了。
+<div align="center">
+    <a href="https://plugins.jetbrains.com/plugin/18262-vo2dto" style="text-decoration:none"><img src="https://github.com/fuzhengwei/vo2dto/blob/master/docs/_media/use-demo.png?raw=true" width="700px"></a>
+</div>
+<br/>
 
-**所以**，小傅哥结合 IDEA Plugin 插件开发的能力，通过鼠标定位到转换对象上，一键织入需要生成一堆的 `x.set(y.get)` 方法，并且在几次优化中以及可以支持父类对象、lombok插件。演示图如下：
 
-![](https://bugstack.cn/images/article/assembly/assembly-211228-02.png)
+## ⛳ 目录
 
-- 支持：复制一个对象，光标定位另外一个对象上，鼠标右键 Generate -> Vo2Dto 一键生成转换代码
-- 支持：不复制对象，直接在转换可以生成空的 set 对象，方便自由添加内容
-- 支持：插件中通过注解检测的方式，允许使用 lombok
+-  [特性](https://github.com/fuzhengwei/vo2dto#sparkles-%E7%89%B9%E6%80%A7)
+-  [安装](https://github.com/fuzhengwei/vo2dto#hammer_and_wrench-%E5%AE%89%E8%A3%85)
+   -  [1. 在线安装](https://github.com/fuzhengwei/vo2dto#1-%E5%9C%A8%E7%BA%BF%E5%AE%89%E8%A3%85)
+   -  [2. 手动安装](https://github.com/fuzhengwei/vo2dto#2-%E6%89%8B%E5%8A%A8%E5%AE%89%E8%A3%85)
+-  [技术栈](https://github.com/fuzhengwei/vo2dto#alembic-%E6%8A%80%E6%9C%AF%E6%A0%88)
+-  [许可证](https://github.com/fuzhengwei/vo2dto#scroll-%E8%AE%B8%E5%8F%AF%E8%AF%81)  
 
-## 二、安装和使用
+## :sparkles: 特性
 
-### 1. 安装插件
+1. 2个对象的转换操作，通过复制 X x 对象，转换给 Y y 对象
+2. 允许使用 lombok 对象转换、lombok 和普通对象转换
+3. 支持类继承类，全量的对象转换操作
+4. 含记忆功能的弹窗选择映射关系，支持全量对象、支持匹配对象、也支持空转换，生成一组set但无get的对象
 
-`讲到这我就兴奋了！`
+## :hammer_and_wrench: 安装
 
-为啥兴奋，因为这一个插件发布，我整整等了2周，因为一次修改就要2个工作日才能审核，所以上面我犯的错，都是用时间磨出来。
+### 1. 在线安装
 
-不过现在好了，你可以直接在 IDEA 中搜索安装小傅哥写的插件了，哈哈哈，这种没做过的事搞一次，总是让人很兴奋！
+| IDEA Plugin 搜索vo2dto直接在线安装即可|
+|:---:|
+| ![](https://github.com/fuzhengwei/vo2dto/blob/master/docs/_media/install.png) |
 
-![](https://bugstack.cn/images/article/assembly/assembly-211228-07.png)
+### 2. 手动安装
 
-- 看到能搜索到 vo2dto 并顺利安装使用，我的心舒服了。*没有人能阻挡你最技术的热爱，即使你来我这踩两脚*
+- 下载：[https://github.com/fuzhengwei/vo2dto/releases/tag/v2.4.3](https://github.com/fuzhengwei/vo2dto/releases/tag/v2.4.3)
+- 安装：
 
-### 2. 使用介绍
+| IDEA Plugin 手动安装，导入下载包|
+|:---:|
+| ![](https://github.com/fuzhengwei/vo2dto/blob/master/docs/_media/install02.png) |
 
-![](https://bugstack.cn/images/article/assembly/assembly-211228-08.png)
+## :alembic: 技术栈
 
-如图所示，你只需要很简单的步骤，既可以快速且准确的帮你生成对应的转换代码，在一些场景里使用还是非常 `Good` 的！操作步骤：
+- Java
+- IDEA Plugin SDK
 
-- 复制对象 `UserDto userDto` 这个是被转换对象，复制后才能便于生成获取属性的代码。*如果你不复制，那么就是生成空代码*
-- 定位对象 `User usxxer` 把光标定位到对象或属性上，点击 Generate -> Vo2Dto 这样就可以把你的对象生成出来了。
-- 注意：支持 lombok、支持继承对象，如果你在使用过程中遇到其他需求或者问题，都可以反馈给我
+## :scroll: 许可证
+
+MIT 
+
+---
+
+> GitHub [@fuzhengwei](https://github.com/fuzhengwei) &nbsp;&middot;&nbsp;
+
